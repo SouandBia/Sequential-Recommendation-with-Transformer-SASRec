@@ -14,6 +14,7 @@ import time
 from typing import Any
 
 import torch
+from torch import nn
 from torch.utils.data import DataLoader
 import yaml
 
@@ -26,6 +27,7 @@ from src.data.sample_negatives import sample_negatives
 from src.evaluation.evaluate_model import evaluate_model
 from src.models.gru4rec import GRU4Rec
 from src.models.popularity import PopularityRecommender
+from src.models.sasrec import SASRec
 from src.training.compute_bce_loss import compute_bce_loss
 from src.training.load_checkpoint import load_checkpoint
 from src.training.save_checkpoint import save_checkpoint
@@ -68,6 +70,38 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
         json.dump(payload, f, indent=2)
 
 
+def _to_repo_relative_posix(path: Path) -> str:
+    """Return a repo-relative POSIX path when inside REPO_ROOT, else POSIX path."""
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
+def _build_neural_model(
+    model_name: str,
+    config: dict[str, Any],
+    num_items: int,
+    pad_id: int,
+) -> nn.Module:
+    """Instantiate GRU4Rec or SASRec from shared YAML configuration."""
+    common_kwargs = {
+        "num_items": num_items,
+        "max_seq_len": int(config.get("max_seq_len", 100)),
+        "embedding_dim": int(config.get("embedding_dim", 64)),
+        "hidden_dim": int(config.get("hidden_dim", 64)),
+        "num_layers": int(config.get("num_layers", 1 if model_name == "gru4rec" else 2)),
+        "dropout": float(config.get("dropout", 0.2)),
+        "pad_id": pad_id,
+    }
+    if model_name == "gru4rec":
+        return GRU4Rec(**common_kwargs)
+    if model_name == "sasrec":
+        return SASRec(**common_kwargs, num_heads=int(config.get("num_heads", 2)))
+    raise ValueError(f"Unsupported neural model: {model_name!r}")
+
+
 def _run_popularity(args: argparse.Namespace) -> None:
     """Fit Popularity baseline strictly on training splits and evaluate on val (test if opt-in)."""
     splits, item_mapping = _load_data_artifacts(args.data_dir)
@@ -96,7 +130,7 @@ def _run_popularity(args: argparse.Namespace) -> None:
         "num_items": num_items,
         "pad_id": pad_id,
         "train_duration_sec": train_sec,
-        "checkpoint_path": str(ckpt_path),
+        "checkpoint_path": _to_repo_relative_posix(ckpt_path),
         "val_metrics": val_metrics,
     }
     if args.eval_test:
@@ -120,7 +154,7 @@ def _run_popularity(args: argparse.Namespace) -> None:
 
 
 def _run_one_batch_smoke(
-    model: GRU4Rec,
+    model: nn.Module,
     dataloader: DataLoader,
     optimizer: torch.optim.Optimizer,
     device: torch.device,
@@ -171,9 +205,10 @@ def _run_one_batch_smoke(
     )
 
 
-def _run_gru4rec(args: argparse.Namespace) -> None:
-    """Train GRU4Rec with early stopping on validation NDCG@10."""
-    config_path = args.config or (REPO_ROOT / "configs" / "gru4rec.yaml")
+def _run_neural_training(args: argparse.Namespace) -> None:
+    """Train GRU4Rec or SASRec with early stopping on validation NDCG@10."""
+    model_name = str(args.model)
+    config_path = args.config or (REPO_ROOT / "configs" / f"{model_name}.yaml")
     with config_path.open("r", encoding="utf-8") as f:
         config: dict[str, Any] = yaml.safe_load(f)
 
@@ -184,7 +219,7 @@ def _run_gru4rec(args: argparse.Namespace) -> None:
     batch_size = int(config.get("batch_size", 128))
     eval_batch_size = int(config.get("eval_batch_size", 256))
     learning_rate = float(config.get("learning_rate", 0.001))
-    run_id = args.run_id or f"gru4rec_seed{seed}"
+    run_id = args.run_id or f"{model_name}_seed{seed}"
 
     config["seed"] = seed
     config["max_epochs"] = max_epochs
@@ -215,15 +250,7 @@ def _run_gru4rec(args: argparse.Namespace) -> None:
         generator=torch.Generator().manual_seed(seed),
     )
 
-    model = GRU4Rec(
-        num_items=num_items,
-        max_seq_len=max_seq_len,
-        embedding_dim=int(config.get("embedding_dim", 64)),
-        hidden_dim=int(config.get("hidden_dim", 64)),
-        num_layers=int(config.get("num_layers", 1)),
-        dropout=float(config.get("dropout", 0.2)),
-        pad_id=pad_id,
-    ).to(device)
+    model = _build_neural_model(model_name, config, num_items, pad_id).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
 
     if args.one_batch:
@@ -289,7 +316,7 @@ def _run_gru4rec(args: argparse.Namespace) -> None:
             epochs_without_improvement = 0
             save_checkpoint(
                 path=ckpt_path,
-                model_name="gru4rec",
+                model_name=model_name,
                 model=model,
                 config=config,
                 num_items=num_items,
@@ -332,7 +359,7 @@ def _run_gru4rec(args: argparse.Namespace) -> None:
 
     summary: dict[str, Any] = {
         "run_id": run_id,
-        "model_name": "gru4rec",
+        "model_name": model_name,
         "config": config,
         "seed": seed,
         "device": str(device),
@@ -343,8 +370,8 @@ def _run_gru4rec(args: argparse.Namespace) -> None:
         "best_val_ndcg10": float(final_val_metrics["ndcg10"]),
         "train_duration_sec": train_duration_sec,
         "peak_gpu_mem_mb": peak_gpu_mem_mb,
-        "checkpoint_path": str(ckpt_path),
-        "history_path": str(history_path),
+        "checkpoint_path": _to_repo_relative_posix(ckpt_path),
+        "history_path": _to_repo_relative_posix(history_path),
         "val_metrics": final_val_metrics,
     }
     if args.eval_test:
@@ -374,7 +401,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--model",
         type=str,
         required=True,
-        choices=["popularity", "gru4rec"],
+        choices=["popularity", "gru4rec", "sasrec"],
         help="Model to train.",
     )
     parser.add_argument("--config", type=Path, default=None, help="Path to YAML config.")
@@ -423,7 +450,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.model == "popularity":
         _run_popularity(args)
     else:
-        _run_gru4rec(args)
+        _run_neural_training(args)
 
 
 if __name__ == "__main__":

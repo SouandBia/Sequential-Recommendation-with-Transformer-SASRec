@@ -12,6 +12,7 @@ import sys
 from typing import Any
 
 import torch
+from torch import nn
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -20,6 +21,7 @@ if str(REPO_ROOT) not in sys.path:
 from src.evaluation.evaluate_model import evaluate_model
 from src.models.gru4rec import GRU4Rec
 from src.models.popularity import PopularityRecommender
+from src.models.sasrec import SASRec
 from src.training.load_checkpoint import load_checkpoint
 
 
@@ -38,6 +40,71 @@ def _format_markdown_table(rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def _build_neural_model(
+    model_name: str,
+    cfg: dict[str, Any],
+    num_items: int,
+    pad_id: int,
+) -> nn.Module:
+    """Construct GRU4Rec or SASRec from checkpoint configuration."""
+    common_kwargs = {
+        "num_items": num_items,
+        "max_seq_len": int(cfg.get("max_seq_len", 100)),
+        "embedding_dim": int(cfg.get("embedding_dim", 64)),
+        "hidden_dim": int(cfg.get("hidden_dim", 64)),
+        "num_layers": int(cfg.get("num_layers", 1 if model_name == "gru4rec" else 2)),
+        "dropout": float(cfg.get("dropout", 0.2)),
+        "pad_id": pad_id,
+    }
+    if model_name == "gru4rec":
+        return GRU4Rec(**common_kwargs)
+    if model_name == "sasrec":
+        return SASRec(**common_kwargs, num_heads=int(cfg.get("num_heads", 2)))
+    raise ValueError(f"Unsupported neural model: {model_name!r}")
+
+
+def _evaluate_neural_checkpoint(
+    model_name: str,
+    ckpt_path: Path,
+    splits: dict[str, dict],
+    default_pad_id: int,
+    split_names: list[str],
+    device: str,
+) -> list[dict[str, Any]]:
+    """Load one neural checkpoint and evaluate it on the requested split(s)."""
+    ckpt = load_checkpoint(ckpt_path, map_location=device)
+    cfg = ckpt["config"]
+    ckpt_num_items = int(ckpt["num_items"])
+    ckpt_pad_id = int(ckpt.get("pad_id", default_pad_id))
+
+    model = _build_neural_model(model_name, cfg, ckpt_num_items, ckpt_pad_id)
+    model.load_state_dict(ckpt["model_state_dict"])
+    model.to(device)
+
+    rows: list[dict[str, Any]] = []
+    for split_name in split_names:
+        metrics = evaluate_model(
+            model=model,
+            splits=splits,
+            num_items=ckpt_num_items,
+            split_name=split_name,
+            max_seq_len=int(cfg.get("max_seq_len", 100)),
+            device=device,
+            batch_size=int(cfg.get("eval_batch_size", 256)),
+            pad_id=ckpt_pad_id,
+        )
+        rows.append(
+            {
+                "model": model_name,
+                "device": device,
+                "best_epoch": int(ckpt["best_epoch"]),
+                "seed": int(ckpt["seed"]),
+                **metrics,
+            }
+        )
+    return rows
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for checkpoint evaluation."""
     parser = argparse.ArgumentParser(description="Evaluate saved CineNext AI checkpoints.")
@@ -45,7 +112,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--model",
         type=str,
         default="all",
-        choices=["popularity", "gru4rec", "all"],
+        choices=["popularity", "gru4rec", "sasrec", "all"],
         help="Model checkpoint(s) to evaluate.",
     )
     parser.add_argument(
@@ -67,6 +134,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=REPO_ROOT / "checkpoints" / "gru4rec_seed42.pt",
         help="Path to GRU4Rec checkpoint (.pt).",
+    )
+    parser.add_argument(
+        "--sasrec-checkpoint",
+        type=Path,
+        default=REPO_ROOT / "checkpoints" / "sasrec_seed42.pt",
+        help="Path to SASRec checkpoint (.pt).",
     )
     parser.add_argument(
         "--popularity-checkpoint",
@@ -103,7 +176,7 @@ def main(argv: list[str] | None = None) -> None:
     num_items = int(item_mapping["num_items"])
     pad_id = int(item_mapping.get("pad_id", 0))
     split_names = ["val", "test"] if args.split == "both" else [args.split]
-    models_to_eval = ["popularity", "gru4rec"] if args.model == "all" else [args.model]
+    models_to_eval = ["popularity", "gru4rec", "sasrec"] if args.model == "all" else [args.model]
 
     results: list[dict[str, Any]] = []
 
@@ -121,42 +194,21 @@ def main(argv: list[str] | None = None) -> None:
             )
             results.append({"model": "popularity", "device": "cpu", **metrics})
 
-    if "gru4rec" in models_to_eval:
-        ckpt = load_checkpoint(args.gru4rec_checkpoint, map_location=args.device)
-        cfg = ckpt["config"]
-        ckpt_num_items = int(ckpt["num_items"])
-        ckpt_pad_id = int(ckpt.get("pad_id", pad_id))
-        gru_model = GRU4Rec(
-            num_items=ckpt_num_items,
-            max_seq_len=int(cfg.get("max_seq_len", 100)),
-            embedding_dim=int(cfg.get("embedding_dim", 64)),
-            hidden_dim=int(cfg.get("hidden_dim", 64)),
-            num_layers=int(cfg.get("num_layers", 1)),
-            dropout=float(cfg.get("dropout", 0.2)),
-            pad_id=ckpt_pad_id,
-        )
-        gru_model.load_state_dict(ckpt["model_state_dict"])
-        gru_model.to(args.device)
-
-        for split_name in split_names:
-            metrics = evaluate_model(
-                model=gru_model,
-                splits=splits,
-                num_items=ckpt_num_items,
-                split_name=split_name,
-                max_seq_len=int(cfg.get("max_seq_len", 100)),
-                device=args.device,
-                batch_size=int(cfg.get("eval_batch_size", 256)),
-                pad_id=ckpt_pad_id,
-            )
-            results.append(
-                {
-                    "model": "gru4rec",
-                    "device": args.device,
-                    "best_epoch": int(ckpt["best_epoch"]),
-                    "seed": int(ckpt["seed"]),
-                    **metrics,
-                }
+    checkpoint_map = {
+        "gru4rec": args.gru4rec_checkpoint,
+        "sasrec": args.sasrec_checkpoint,
+    }
+    for model_name in ("gru4rec", "sasrec"):
+        if model_name in models_to_eval:
+            results.extend(
+                _evaluate_neural_checkpoint(
+                    model_name=model_name,
+                    ckpt_path=checkpoint_map[model_name],
+                    splits=splits,
+                    default_pad_id=pad_id,
+                    split_names=split_names,
+                    device=args.device,
+                )
             )
 
     payload = {
