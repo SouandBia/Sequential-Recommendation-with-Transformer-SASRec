@@ -1,0 +1,22 @@
+# Project: CineNext AI — Team 39
+# File: configs/gru4rec.yaml
+# Owner: @baselines
+# AI Model: Gemini 4 Hydrogen (XHigh)
+# Responsible Student: Quách Tú Mỹ
+# Purpose: Initial GRU4Rec model and training hyperparameters
+
+model_name: gru4rec
+max_seq_len: 100
+embedding_dim: 64
+hidden_dim: 64
+num_layers: 1
+dropout: 0.2
+batch_size: 128
+learning_rate: 0.001
+optimizer: adam
+max_epochs: 100
+patience: 10
+num_negatives: 1
+seed: 42
+use_amp: true
+eval_batch_size: 256
