@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Model Evaluation — CineNext AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#6366F1",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101122",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-canvas: #0B0F1A;
+      --bg-surface: #131B2E;
+      --bg-surface-elevated: #182238;
+      --border-slate: #263352;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --accent-indigo: #6366F1;
+      --accent-violet: #8B5CF6;
+      --accent-emerald: #10B981;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bg-surface-container {
+      background-color: var(--bg-surface);
+    }
+
+    .bg-surface-container-high {
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .border-outline {
+      border-color: var(--border-slate);
+    }
+
+    .text-on-surface {
+      color: var(--text-primary);
+    }
+
+    .text-on-surface-variant {
+      color: var(--text-secondary);
+    }
+
+    .accent-emerald-text {
+      color: var(--accent-emerald);
+    }
+
+    .accent-emerald-bg {
+      background-color: var(--accent-emerald);
+    }
+
+    .accent-emerald-soft {
+      background-color: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .accent-indigo-soft {
+      background-color: rgba(99, 102, 241, 0.12);
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    .accent-violet-text {
+      color: var(--accent-violet);
+    }
+
+    .accent-violet-bg {
+      background-color: var(--accent-violet);
+    }
+
+    .accent-violet-soft {
+      background-color: rgba(139, 92, 246, 0.12);
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-slate);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex antialiased selection:bg-primary/30 selection:text-white">
+<!-- Persistent Left SideNavBar -->
+<aside class="bg-surface-container dark:bg-surface-container border-r border-outline dark:border-outline flex flex-col justify-between h-screen w-64 p-4 shrink-0 sticky top-0 left-0">
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-9 h-9 rounded-lg accent-indigo-soft border flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="movie">movie</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline text-xl font-bold tracking-tight text-on-surface dark:text-on-surface truncate">CineNext AI</div>
+<div class="text-xs text-on-surface-variant dark:text-on-surface-variant truncate">Team 39 • Academic</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-sm text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#overview">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Project Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-sm text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#recommendations">
+<span class="material-symbols-outlined text-[20px]" data-icon="movie">movie</span>
+<span>Movie Recommendations</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg text-sm text-primary dark:text-primary font-semibold border-l-2 border-primary dark:border-primary pl-3 bg-surface-container-high/60 transition-colors duration-150" href="#evaluation">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Model Evaluation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-sm text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#about">
+<span class="material-symbols-outlined text-[20px]" data-icon="info">info</span>
+<span>About the Project</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Academic Status -->
+<div class="pt-4 border-t border-outline space-y-2">
+<div class="px-2 py-2 rounded-lg bg-surface-container-high/70 border border-outline">
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Dataset</span>
+<span class="font-label text-on-surface font-medium">ML-1M</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Protocol</span>
+<span class="font-label accent-emerald-text font-medium">Leave-One-Out</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 px-8 py-7 max-w-[1440px] mx-auto space-y-6">
+<!-- Page Header -->
+<header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-2">
+<div>
+<h1 class="font-headline text-3xl font-bold tracking-tight text-on-surface">Model Evaluation</h1>
+<p class="font-body text-sm text-on-surface-variant mt-1">
+          Verified held-out test metrics across 3 seeds (42, 123, 2026) on 6,038 MovieLens 1M users
+        </p>
+</div>
+<div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container border border-outline self-start lg:self-auto">
+<span class="w-2 h-2 rounded-full accent-emerald-bg"></span>
+<span class="font-label text-xs font-medium text-on-surface">3-Seed Mean ± Std • Full-Catalog @ K=10</span>
+</div>
+</header>
+<!-- Top Segmented Tabs -->
+<div aria-label="Evaluation Views" class="inline-flex p-1 rounded-lg bg-surface-container border border-outline" role="tablist">
+<button aria-selected="true" class="tab-btn px-4 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 bg-primary text-white" data-tab="comparison" role="tab" type="button">
+        Model Comparison
+      </button>
+<button aria-selected="false" class="tab-btn px-4 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 text-on-surface-variant hover:text-on-surface" data-tab="curves" role="tab" type="button">
+        Training Curves &amp; Sweeps
+      </button>
+<button aria-selected="false" class="tab-btn px-4 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 text-on-surface-variant hover:text-on-surface" data-tab="error" role="tab" type="button">
+        Error Analysis
+      </button>
+</div>
+<!-- 1. KPI Highlight Cards (4-column grid) -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Card 1: Emerald -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-0.5 accent-emerald-bg"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">SASRec Test HR@10</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label accent-emerald-soft border accent-emerald-text font-medium">Best</span>
+</div>
+<div class="font-label text-2xl font-bold text-on-surface mt-2.5 tracking-tight">0.2475 ± 0.0042</div>
+<div class="text-xs text-on-surface-variant mt-1.5">Full-catalog hit rate @ 10</div>
+</div>
+<!-- Card 2: Emerald -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-0.5 accent-emerald-bg"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">SASRec Test NDCG@10</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label accent-emerald-soft border accent-emerald-text font-medium">Best</span>
+</div>
+<div class="font-label text-2xl font-bold text-on-surface mt-2.5 tracking-tight">0.1336 ± 0.0029</div>
+<div class="text-xs text-on-surface-variant mt-1.5">Rank-aware discounted gain</div>
+</div>
+<!-- Card 3: Indigo -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-0.5 bg-primary"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">HR@10 vs GRU4Rec</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label accent-indigo-soft border text-primary font-medium">Relative</span>
+</div>
+<div class="font-label text-2xl font-bold text-on-surface mt-2.5 tracking-tight">+15.3%</div>
+<div class="font-label text-xs text-on-surface-variant mt-1.5">0.2475 vs 0.2147</div>
+</div>
+<!-- Card 4: Violet -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-0.5 accent-violet-bg"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Tail Item Lift</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label accent-violet-soft border accent-violet-text font-medium">Diversity</span>
+</div>
+<div class="font-label text-2xl font-bold text-on-surface mt-2.5 tracking-tight">2.48x</div>
+<div class="text-xs text-on-surface-variant mt-1.5">Long-tail coverage gain</div>
+</div>
+</section>
+<!-- 2. Model Comparison Table -->
+<section class="bg-surface-container border border-outline rounded-xl overflow-hidden" id="section-comparison">
+<div class="px-5 py-4 border-b border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h2 class="font-headline text-base font-semibold text-on-surface">Model Comparison</h2>
+<p class="text-xs text-on-surface-variant">Validation &amp; held-out test performance under identical L=200 sequence truncation</p>
+</div>
+<span class="font-label text-xs text-on-surface-variant">N = 6,038 users</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline bg-surface-container-high/50 text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-5">Model</th>
+<th class="py-3 px-4 text-right">Val HR@10</th>
+<th class="py-3 px-4 text-right">Val NDCG@10</th>
+<th class="py-3 px-4 text-right">Test HR@10</th>
+<th class="py-3 px-4 text-right">Test NDCG@10</th>
+<th class="py-3 px-4 text-right">CPU Latency (ms/user)</th>
+<th class="py-3 px-5">Config</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline/70 text-sm">
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 px-5 font-medium text-on-surface">Popularity <span class="text-xs text-on-surface-variant font-normal">(Non-Personalized)</span></td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface-variant">0.0361</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface-variant">0.0178</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface-variant">0.0353</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface-variant">0.0173</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface-variant">0.12 ms</td>
+<td class="py-3.5 px-5 font-label text-xs text-on-surface-variant">Global Frequency</td>
+</tr>
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 px-5 font-medium text-on-surface">GRU4Rec <span class="text-xs text-on-surface-variant font-normal">(RNN Baseline)</span></td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface">0.2189</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface">0.1148</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface">0.2147</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface">0.1125</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface">0.64 ms</td>
+<td class="py-3.5 px-5 font-label text-xs text-on-surface-variant">L=200, D=128, dropout=0.2</td>
+</tr>
+<tr class="bg-emerald-950/20 hover:bg-emerald-950/30 transition-colors">
+<td class="py-3.5 px-5 font-semibold text-on-surface flex items-center gap-2">
+<span>SASRec</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-label accent-emerald-soft border accent-emerald-text font-semibold">Best Model</span>
+</td>
+<td class="py-3.5 px-4 text-right font-label font-semibold accent-emerald-text">0.2512</td>
+<td class="py-3.5 px-4 text-right font-label font-semibold accent-emerald-text">0.1361</td>
+<td class="py-3.5 px-4 text-right font-label font-semibold accent-emerald-text">0.2475 ± 0.0042</td>
+<td class="py-3.5 px-4 text-right font-label font-semibold accent-emerald-text">0.1336 ± 0.0029</td>
+<td class="py-3.5 px-4 text-right font-label text-on-surface">0.79 ms</td>
+<td class="py-3.5 px-5 font-label text-xs text-on-surface-variant">L=200, D=128, dropout=0.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 3. Two-Column Charts Row -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="section-curves">
+<!-- Left Panel: Grouped Bar Chart -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<h3 class="font-headline text-base font-semibold text-on-surface">HR@10 &amp; NDCG@10 Comparison</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Held-out test scores with 3-seed Std error bars</p>
+</div>
+<div class="flex items-center gap-3 text-xs">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span> HR@10
+            </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm accent-violet-bg"></span> NDCG@10
+            </span>
+</div>
+</div>
+<div class="w-full overflow-x-auto">
+<svg aria-label="Grouped bar chart comparing Popularity, GRU4Rec, and SASRec on HR@10 and NDCG@10" class="w-full h-auto" role="img" viewbox="0 0 520 260">
+<!-- Gridlines -->
+<g stroke="#263352" stroke-dasharray="3 3" stroke-width="1">
+<line stroke-dasharray="0" x1="56" x2="496" y1="210" y2="210"></line>
+<line x1="56" x2="496" y1="168" y2="168"></line>
+<line x1="56" x2="496" y1="126" y2="126"></line>
+<line x1="56" x2="496" y1="84" y2="84"></line>
+<line x1="56" x2="496" y1="42" y2="42"></line>
+</g>
+<!-- Y-Axis Labels -->
+<g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+<text x="48" y="213">0.00</text>
+<text x="48" y="171">0.07</text>
+<text x="48" y="129">0.14</text>
+<text x="48" y="87">0.21</text>
+<text x="48" y="45">0.28</text>
+</g>
+<!-- Popularity: HR=0.0353 (h=21.2), NDCG=0.0173 (h=10.4) -->
+<g>
+<rect fill="#6366F1" height="21.2" rx="4" width="34" x="92" y="188.8"></rect>
+<text fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" x="109" y="183">0.035</text>
+<rect fill="#8B5CF6" height="10.4" rx="4" width="34" x="132" y="199.6"></rect>
+<text fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" x="149" y="194">0.017</text>
+<text fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="129" y="232">Popularity</text>
+</g>
+<!-- GRU4Rec: HR=0.2147 (h=128.8), NDCG=0.1125 (h=67.5) -->
+<g>
+<rect fill="#6366F1" height="128.8" rx="4" width="34" x="234" y="81.2"></rect>
+<line stroke="#F1F5F9" stroke-width="1.5" x1="251" x2="251" y1="77" y2="85"></line>
+<line stroke="#F1F5F9" stroke-width="1.5" x1="246" x2="256" y1="77" y2="77"></line>
+<text fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" x="251" y="71">0.215</text>
+<rect fill="#8B5CF6" height="67.5" rx="4" width="34" x="274" y="142.5"></rect>
+<line stroke="#F1F5F9" stroke-width="1.5" x1="291" x2="291" y1="139" y2="146"></line>
+<line stroke="#F1F5F9" stroke-width="1.5" x1="286" x2="296" y1="139" y2="139"></line>
+<text fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" x="291" y="133">0.113</text>
+<text fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="271" y="232">GRU4Rec</text>
+</g>
+<!-- SASRec: HR=0.2475 (h=148.5), NDCG=0.1336 (h=80.2) -->
+<g>
+<rect fill="#6366F1" height="148.5" rx="4" width="34" x="376" y="61.5"></rect>
+<line stroke="#10B981" stroke-width="1.75" x1="393" x2="393" y1="56.5" y2="66.5"></line>
+<line stroke="#10B981" stroke-width="1.75" x1="388" x2="398" y1="56.5" y2="56.5"></line>
+<text fill="#10B981" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle" x="393" y="50">0.248</text>
+<rect fill="#8B5CF6" height="80.2" rx="4" width="34" x="416" y="129.8"></rect>
+<line stroke="#10B981" stroke-width="1.75" x1="433" x2="433" y1="125.8" y2="133.8"></line>
+<line stroke="#10B981" stroke-width="1.75" x1="428" x2="438" y1="125.8" y2="125.8"></line>
+<text fill="#10B981" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle" x="433" y="119">0.134</text>
+<text fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="413" y="232">SASRec</text>
+</g>
+</svg>
+</div>
+</div>
+<!-- Right Panel: Training Loss & Validation NDCG@10 Curves -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<h3 class="font-headline text-base font-semibold text-on-surface">Training Loss &amp; Validation NDCG@10 Curves</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Epochs 0–50 convergence for SASRec vs GRU4Rec</p>
+</div>
+<div class="flex items-center gap-3 text-xs">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-0.5 accent-emerald-bg"></span> SASRec NDCG
+            </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-0.5 bg-primary"></span> GRU4Rec NDCG
+            </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-0.5 accent-violet-bg border-b border-dashed"></span> Train Loss
+            </span>
+</div>
+</div>
+<div class="w-full overflow-x-auto">
+<svg aria-label="Line chart of Training Loss and Validation NDCG@10 across epochs 0 to 50" class="w-full h-auto" role="img" viewbox="0 0 520 260">
+<!-- Gridlines -->
+<g stroke="#263352" stroke-dasharray="3 3" stroke-width="1">
+<line stroke-dasharray="0" x1="52" x2="468" y1="210" y2="210"></line>
+<line x1="52" x2="468" y1="168" y2="168"></line>
+<line x1="52" x2="468" y1="126" y2="126"></line>
+<line x1="52" x2="468" y1="84" y2="84"></line>
+<line x1="52" x2="468" y1="42" y2="42"></line>
+</g>
+<!-- Left Y-Axis (NDCG@10) -->
+<g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+<text x="44" y="213">0.00</text>
+<text x="44" y="171">0.04</text>
+<text x="44" y="129">0.08</text>
+<text x="44" y="87">0.12</text>
+<text x="44" y="45">0.16</text>
+</g>
+<!-- Right Y-Axis (Train Loss) -->
+<g fill="#8B5CF6" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="start">
+<text x="476" y="213">0.2</text>
+<text x="476" y="171">0.4</text>
+<text x="476" y="129">0.6</text>
+<text x="476" y="87">0.8</text>
+<text x="476" y="45">1.0</text>
+</g>
+<!-- X-Axis Labels (Epochs) -->
+<g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+<text x="52" y="232">0</text>
+<text x="135" y="232">10</text>
+<text x="218" y="232">20</text>
+<text x="301" y="232">30</text>
+<text x="384" y="232">40</text>
+<text x="468" y="232">50</text>
+</g>
+<!-- Train Loss (Violet dashed, decreasing) -->
+<path d="M 52 48 C 110 92, 180 140, 260 168 C 340 186, 410 194, 468 198" fill="none" stroke="#8B5CF6" stroke-dasharray="5 4" stroke-width="2"></path>
+<!-- GRU4Rec Val NDCG@10 (Indigo) -->
+<path d="M 52 198 C 100 155, 160 122, 230 105 C 310 96, 390 92, 468 90" fill="none" stroke="#6366F1" stroke-width="2.25"></path>
+<!-- SASRec Val NDCG@10 (Emerald, peaking ~0.1361) -->
+<path d="M 52 195 C 98 136, 155 96, 230 78 C 310 69, 390 67, 468 67" fill="none" stroke="#10B981" stroke-width="2.5"></path>
+<!-- Peak Marker -->
+<circle cx="468" cy="67" fill="#10B981" r="4"></circle>
+<text fill="#10B981" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" text-anchor="end" x="458" y="57">0.1361</text>
+</svg>
+</div>
+</div>
+</section>
+<!-- 4. Error Analysis Panel (2x2 structured breakdown) -->
+<section class="space-y-4" id="section-error">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline text-base font-semibold text-on-surface">Error Analysis</h2>
+<p class="text-xs text-on-surface-variant">Stratified performance breakdown across sequence length, popularity tiers, genre transitions, and per-user wins</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- 1. Sequence Length Bins (HR@10) -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-sm font-semibold text-on-surface">Sequence Length Bins (HR@10)</h3>
+<span class="font-label text-[11px] text-on-surface-variant">SASRec vs GRU4Rec</span>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Short (≤10)</span>
+<span class="font-label text-on-surface"><span class="accent-emerald-text font-semibold">0.194</span> vs 0.168</span>
+</div>
+<div class="h-2 rounded-full bg-surface-container-high overflow-hidden flex gap-0.5">
+<div class="h-full accent-emerald-bg rounded-full" style="width: 68%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Medium (11–50)</span>
+<span class="font-label text-on-surface"><span class="accent-emerald-text font-semibold">0.241</span> vs 0.211</span>
+</div>
+<div class="h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full accent-emerald-bg rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Long (&gt;50)</span>
+<span class="font-label text-on-surface"><span class="accent-emerald-text font-semibold">0.278</span> vs 0.236</span>
+</div>
+<div class="h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full accent-emerald-bg rounded-full" style="width: 94%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Popularity Tiers -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-sm font-semibold text-on-surface">Popularity Tiers</h3>
+<span class="px-2 py-0.5 rounded text-[11px] font-label accent-violet-soft border accent-violet-text font-medium">2.48x Tail Lift</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="p-3 rounded-lg bg-surface-container-high/60 border border-outline">
+<div class="text-xs text-on-surface-variant">Head Items</div>
+<div class="font-label text-lg font-bold text-on-surface mt-1">0.342</div>
+<div class="font-label text-[11px] accent-emerald-text mt-0.5">+9.2% vs GRU</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-high/60 border border-outline">
+<div class="text-xs text-on-surface-variant">Mid Items</div>
+<div class="font-label text-lg font-bold text-on-surface mt-1">0.219</div>
+<div class="font-label text-[11px] accent-emerald-text mt-0.5">+16.4% vs GRU</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-high/60 border border-outline">
+<div class="text-xs text-on-surface-variant">Tail Items</div>
+<div class="font-label text-lg font-bold accent-violet-text mt-1">0.114</div>
+<div class="font-label text-[11px] accent-violet-text mt-0.5">2.48x coverage</div>
+</div>
+</div>
+</div>
+<!-- 3. Genre Shift -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-sm font-semibold text-on-surface">Genre Shift</h3>
+<span class="font-label text-[11px] text-on-surface-variant">Next-Movie Transition</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3.5 rounded-lg bg-surface-container-high/60 border border-outline">
+<div class="text-xs text-on-surface-variant">Within-Genre</div>
+<div class="font-label text-xl font-bold text-on-surface mt-1">0.289</div>
+<div class="text-[11px] text-on-surface-variant mt-1">Consistent user taste</div>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-high/60 border border-outline">
+<div class="text-xs text-on-surface-variant">Cross-Genre</div>
+<div class="font-label text-xl font-bold text-primary mt-1">0.192</div>
+<div class="text-[11px] text-on-surface-variant mt-1">+18.5% over GRU4Rec</div>
+</div>
+</div>
+</div>
+<!-- 4. SASRec vs GRU4Rec Win/Loss -->
+<div class="bg-surface-container border border-outline rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-sm font-semibold text-on-surface">SASRec vs GRU4Rec Win/Loss</h3>
+<span class="font-label text-[11px] text-on-surface-variant">Per-User NDCG@10</span>
+</div>
+<div class="space-y-3">
+<div class="h-4 w-full rounded-full overflow-hidden flex bg-surface-container-high">
+<div class="h-full accent-emerald-bg" style="width: 58.4%" title="SASRec Wins: 58.4%"></div>
+<div class="h-full bg-slate-500" style="width: 12.1%" title="Ties: 12.1%"></div>
+<div class="h-full bg-primary" style="width: 29.5%" title="GRU4Rec Wins: 29.5%"></div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-sm accent-emerald-bg"></span>
+                SASRec Wins <span class="font-label font-semibold accent-emerald-text">58.4%</span>
+</span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-slate-500"></span>
+                Ties <span class="font-label font-semibold text-on-surface">12.1%</span>
+</span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+                GRU4Rec Wins <span class="font-label font-semibold text-primary">29.5%</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const sectionMap = {
+        comparison: document.getElementById('section-comparison'),
+        curves: document.getElementById('section-curves'),
+        error: document.getElementById('section-error')
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach((b) => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-primary', 'text-white');
+            b.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('bg-primary', 'text-white');
+          btn.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+
+          const target = sectionMap[btn.dataset.tab];
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body></html>

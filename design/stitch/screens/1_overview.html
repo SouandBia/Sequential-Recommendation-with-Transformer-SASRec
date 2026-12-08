@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineNext AI — Project Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#6366F1",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101122",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-canvas: #0B0F1A;
+      --bg-surface: #131B2E;
+      --bg-surface-elevated: #182238;
+      --border-crisp: #263352;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --accent-indigo: #6366F1;
+      --accent-violet: #8B5CF6;
+      --accent-emerald: #10B981;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-label {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .bg-surface-container {
+      background-color: var(--bg-surface);
+    }
+
+    .bg-surface-container-high {
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .border-outline {
+      border-color: var(--border-crisp);
+    }
+
+    .text-on-surface {
+      color: var(--text-primary);
+    }
+
+    .text-on-surface-variant {
+      color: var(--text-secondary);
+    }
+
+    .bg-canvas {
+      background-color: var(--bg-canvas);
+    }
+
+    .bg-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-crisp);
+    }
+
+    .bg-card-elevated {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-crisp);
+    }
+
+    .accent-violet {
+      color: var(--accent-violet);
+    }
+
+    .bg-violet-soft {
+      background-color: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    .bg-indigo-soft {
+      background-color: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .best-model-card {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--accent-emerald);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.08);
+    }
+
+    .best-model-badge {
+      background-color: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .text-best-emerald {
+      color: var(--accent-emerald);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased min-h-screen flex">
+<!-- Persistent Left Navigation Sidebar -->
+<aside class="bg-surface-container dark:bg-surface-container border-r border-outline dark:border-outline flex flex-col justify-between h-screen w-64 p-4 shrink-0 sticky top-0 hidden md:flex">
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-2">
+<div class="w-9 h-9 rounded-lg bg-indigo-soft flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">movie_filter</span>
+</div>
+<div>
+<h1 class="font-headline text-xl font-bold tracking-tight text-on-surface dark:text-on-surface">CineNext AI</h1>
+<p class="text-xs text-on-surface-variant dark:text-on-surface-variant font-body">Team 39 • Academic</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-primary dark:text-primary font-semibold border-l-2 border-primary dark:border-primary pl-3 bg-surface-container-high dark:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-body">Project Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">movie</span>
+<span class="text-sm font-body">Movie Recommendations</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-body">Model Evaluation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">info</span>
+<span class="text-sm font-body">About the Project</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-4 border-t border-outline dark:border-outline px-2">
+<div class="flex items-center justify-between text-xs text-on-surface-variant font-label">
+<span>MovieLens 1M</span>
+<span class="text-primary">v1.0</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 p-6 md:p-8 lg:p-10 max-w-7xl mx-auto space-y-8">
+<!-- Mobile Header (visible only on small screens) -->
+<div class="flex items-center justify-between md:hidden pb-4 border-b border-outline">
+<div>
+<h1 class="font-headline text-xl font-bold tracking-tight text-on-surface">CineNext AI</h1>
+<p class="text-xs text-on-surface-variant">Team 39 • Academic</p>
+</div>
+<span class="text-xs font-label px-2.5 py-1 rounded bg-indigo-soft text-primary">Project Overview</span>
+</div>
+<!-- 1. Hero Banner -->
+<section class="bg-card-elevated rounded-xl p-6 md:p-8 relative overflow-hidden">
+<div class="relative z-10 max-w-4xl space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-soft text-primary text-xs font-label">
+<span>Sequential Recommendation Benchmark</span>
+<span>•</span>
+<span>MovieLens 1M</span>
+</div>
+<h2 class="font-headline text-2xl md:text-4xl font-bold tracking-tight text-on-surface leading-tight">
+          CineNext AI — Sequential Recommendation with Transformers
+        </h2>
+<p class="text-on-surface-variant text-base md:text-lg font-body leading-relaxed">
+          Can self-attentive Transformer architectures outperform recurrent neural networks and popularity baselines for next-movie prediction on MovieLens 1M?
+        </p>
+</div>
+</section>
+<!-- 2. 4 KPI Stat Cards -->
+<section aria-label="Dataset Key Performance Indicators">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-card rounded-xl p-5 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-body font-medium text-on-surface-variant">Interactions</span>
+<span class="material-symbols-outlined text-primary">dataset</span>
+</div>
+<p class="font-label text-2xl md:text-3xl font-bold tabular-nums text-on-surface">1,000,209</p>
+</div>
+<div class="bg-card rounded-xl p-5 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-body font-medium text-on-surface-variant">Users</span>
+<span class="material-symbols-outlined accent-violet">group</span>
+</div>
+<p class="font-label text-2xl md:text-3xl font-bold tabular-nums text-on-surface">6,040</p>
+</div>
+<div class="bg-card rounded-xl p-5 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-body font-medium text-on-surface-variant">Movies</span>
+<span class="material-symbols-outlined text-primary">theaters</span>
+</div>
+<p class="font-label text-2xl md:text-3xl font-bold tabular-nums text-on-surface">3,704</p>
+</div>
+<div class="bg-card rounded-xl p-5 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-body font-medium text-on-surface-variant">Test Coverage</span>
+<span class="material-symbols-outlined text-best-emerald">verified</span>
+</div>
+<p class="font-label text-2xl md:text-3xl font-bold tabular-nums text-on-surface">99.97%</p>
+</div>
+</div>
+</section>
+<!-- 3. Headline Test Performance Cards -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-lg font-semibold text-on-surface">Headline Test Performance</h3>
+<span class="text-xs font-label text-on-surface-variant">Full-Catalog Evaluation @ K=10</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- SASRec (Best Model) -->
+<div class="best-model-card rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h4 class="font-headline text-xl font-bold text-on-surface">SASRec</h4>
+</div>
+<span class="best-model-badge text-xs font-label font-semibold px-2.5 py-1 rounded-full">Best Model</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline">
+<div>
+<p class="text-xs font-body text-on-surface-variant">HR@10</p>
+<p class="font-label text-2xl font-bold tabular-nums text-best-emerald mt-1">0.2475</p>
+</div>
+<div>
+<p class="text-xs font-body text-on-surface-variant">NDCG@10</p>
+<p class="font-label text-2xl font-bold tabular-nums text-best-emerald mt-1">0.1336</p>
+</div>
+</div>
+</div>
+<!-- GRU4Rec -->
+<div class="bg-card rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h4 class="font-headline text-xl font-bold text-on-surface">GRU4Rec</h4>
+<span class="text-xs font-label px-2.5 py-1 rounded-full bg-violet-soft accent-violet">RNN Baseline</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline">
+<div>
+<p class="text-xs font-body text-on-surface-variant">HR@10</p>
+<p class="font-label text-2xl font-bold tabular-nums text-on-surface mt-1">0.2147</p>
+</div>
+<div>
+<p class="text-xs font-body text-on-surface-variant">NDCG@10</p>
+<p class="font-label text-2xl font-bold tabular-nums text-on-surface mt-1">0.1125</p>
+</div>
+</div>
+</div>
+<!-- Popularity -->
+<div class="bg-card rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h4 class="font-headline text-xl font-bold text-on-surface">Popularity</h4>
+<span class="text-xs font-label px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant border border-outline">Non-Personalized</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline">
+<div>
+<p class="text-xs font-body text-on-surface-variant">HR@10</p>
+<p class="font-label text-2xl font-bold tabular-nums text-on-surface mt-1">0.0353</p>
+</div>
+<div>
+<p class="text-xs font-body text-on-surface-variant">NDCG@10</p>
+<p class="font-label text-2xl font-bold tabular-nums text-on-surface mt-1">0.0173</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. 3 Concise Model Summary Cards -->
+<section class="space-y-4">
+<h3 class="font-headline text-lg font-semibold text-on-surface">Model Architectures</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-card rounded-xl p-5 space-y-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">hub</span>
+<h4 class="font-headline text-base font-semibold text-on-surface">SASRec</h4>
+</div>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">
+            Self-Attentive Sequential Recommendation using causal multi-head self-attention to model long-range user-item dependencies.
+          </p>
+</div>
+<div class="bg-card rounded-xl p-5 space-y-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined accent-violet">memory</span>
+<h4 class="font-headline text-base font-semibold text-on-surface">GRU4Rec</h4>
+</div>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">
+            Session-based Gated Recurrent Unit network capturing sequential order through recurrent hidden states.
+          </p>
+</div>
+<div class="bg-card rounded-xl p-5 space-y-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">trending_up</span>
+<h4 class="font-headline text-base font-semibold text-on-surface">Popularity</h4>
+</div>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">
+            Non-personalized global frequency baseline ranking movies by total interaction count.
+          </p>
+</div>
+</div>
+</section>
+<!-- 5. Horizontal 4-Stage Pipeline Architecture Diagram -->
+<section class="space-y-4">
+<h3 class="font-headline text-lg font-semibold text-on-surface">Evaluation Pipeline Architecture</h3>
+<div class="bg-card rounded-xl p-6">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+<!-- Stage 1 -->
+<div class="flex-1 bg-card-elevated rounded-lg p-4 border border-outline flex items-center gap-3">
+<div class="w-8 h-8 rounded-md bg-indigo-soft text-primary font-label text-xs font-bold flex items-center justify-center shrink-0">01</div>
+<div>
+<p class="text-xs font-label text-on-surface-variant">Dataset</p>
+<p class="font-headline text-sm font-semibold text-on-surface">MovieLens 1M</p>
+</div>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined hidden lg:inline">arrow_forward</span>
+<span class="material-symbols-outlined lg:hidden">arrow_downward</span>
+</div>
+<!-- Stage 2 -->
+<div class="flex-1 bg-card-elevated rounded-lg p-4 border border-outline flex items-center gap-3">
+<div class="w-8 h-8 rounded-md bg-indigo-soft text-primary font-label text-xs font-bold flex items-center justify-center shrink-0">02</div>
+<div>
+<p class="text-xs font-label text-on-surface-variant">Partitioning</p>
+<p class="font-headline text-sm font-semibold text-on-surface">Chronological LOO Split</p>
+</div>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined hidden lg:inline">arrow_forward</span>
+<span class="material-symbols-outlined lg:hidden">arrow_downward</span>
+</div>
+<!-- Stage 3 -->
+<div class="flex-1 bg-card-elevated rounded-lg p-4 border border-outline flex items-center gap-3">
+<div class="w-8 h-8 rounded-md bg-violet-soft accent-violet font-label text-xs font-bold flex items-center justify-center shrink-0">03</div>
+<div>
+<p class="text-xs font-label text-on-surface-variant">Models</p>
+<p class="font-headline text-sm font-semibold text-on-surface">SASRec / GRU4Rec / Popularity</p>
+</div>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined hidden lg:inline">arrow_forward</span>
+<span class="material-symbols-outlined lg:hidden">arrow_downward</span>
+</div>
+<!-- Stage 4 -->
+<div class="flex-1 bg-card-elevated rounded-lg p-4 border border-outline flex items-center gap-3">
+<div class="w-8 h-8 rounded-md best-model-badge font-label text-xs font-bold flex items-center justify-center shrink-0">04</div>
+<div>
+<p class="text-xs font-label text-on-surface-variant">Inference</p>
+<p class="font-headline text-sm font-semibold text-on-surface">Full-Catalog Top-10 Ranking</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>
