@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: scripts/prepare_data.py
-# Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Orchestrate MovieLens 1M preprocessing and save processed artifacts
 

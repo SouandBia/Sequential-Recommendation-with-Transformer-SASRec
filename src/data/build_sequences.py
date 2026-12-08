@@ -1,7 +1,6 @@
 # Project: CineNext AI — Team 39
 # File: src/data/build_sequences.py
 # Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Sort interactions chronologically and build per-user movie sequences
 

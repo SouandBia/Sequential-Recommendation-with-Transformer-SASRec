@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_inference.py
-# Owner: @frontend
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Unit and integration tests for CPU inference engine and edge cases
 

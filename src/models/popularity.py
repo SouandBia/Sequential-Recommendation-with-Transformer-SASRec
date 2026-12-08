@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/models/popularity.py
-# Owner: @baselines
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Training-frequency Popularity baseline recommender (pure Python/NumPy)
 

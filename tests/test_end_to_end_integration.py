@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_end_to_end_integration.py
-# Owner: @evaluation
 # Responsible Student: Hoàng Ngọc So
 # Purpose: End-to-end integration, checkpoint parity, edge-case matrix, and hygiene tests
 

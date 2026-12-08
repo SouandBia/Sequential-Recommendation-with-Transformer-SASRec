@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_environment.py
-# Owner: @scaffold
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Verify Phase 1 Python, PyTorch, CUDA, and repository sanity
 

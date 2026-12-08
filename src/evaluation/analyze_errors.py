@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/evaluation/analyze_errors.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Held-out test error analysis across history length, popularity tiers, genre shift, and case studies
 

@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_data_leakage_and_contract.py
-# Owner: @evaluation
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Validate data contracts, zero leakage, and real MovieLens 1M SequenceDataset integration
 

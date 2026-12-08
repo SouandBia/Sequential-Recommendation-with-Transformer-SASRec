@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_evaluation.py
-# Owner: @evaluation
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Unit tests for HR@10, NDCG@10, tie-breaking, history masking, and eval fairness
 

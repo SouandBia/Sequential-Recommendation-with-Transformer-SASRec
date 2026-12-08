@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/training/train_epoch.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Single training epoch runner with optional CUDA AMP and memory tracking
 

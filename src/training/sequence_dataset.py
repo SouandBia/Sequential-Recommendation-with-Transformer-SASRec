@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/training/sequence_dataset.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Hoàng Ngọc So
 # Purpose: PyTorch Dataset producing padded (input_ids, pos_ids, neg_ids) training tensors
 

@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/evaluation/compute_ranking_metrics.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Exact HR@K and NDCG@K computation with deterministic ascending item_id tie-breaking
 

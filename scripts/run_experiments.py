@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: scripts/run_experiments.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Resumable sequential Single-GPU orchestrator for sweeps, multi-seed runs, analysis, and plots
 

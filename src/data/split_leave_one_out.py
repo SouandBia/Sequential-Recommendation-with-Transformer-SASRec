@@ -1,7 +1,6 @@
 # Project: CineNext AI — Team 39
 # File: src/data/split_leave_one_out.py
 # Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Perform chronological leave-one-out split with training-only ID mappings
 

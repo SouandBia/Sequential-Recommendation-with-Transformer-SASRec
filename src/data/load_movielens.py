@@ -1,7 +1,6 @@
 # Project: CineNext AI — Team 39
 # File: src/data/load_movielens.py
 # Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Load, validate, and deduplicate MovieLens 1M ratings and movies
 

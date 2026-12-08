@@ -1,7 +1,6 @@
 # Project: CineNext AI — Team 39
 # File: src/data/pad_sequence.py
 # Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Left-pad and left-truncate item sequences to fixed max_seq_len
 

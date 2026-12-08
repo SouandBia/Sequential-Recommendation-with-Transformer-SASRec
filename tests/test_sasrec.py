@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_sasrec.py
-# Owner: @sasrec
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Unit tests for SASRec causal mask, zero future leakage, padding safety, and config
 

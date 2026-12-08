@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_phase5_analysis.py
-# Owner: @evaluation
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Unit tests for error analysis, 300-DPI figure plotting, and train CLI hyperparameter overrides
 

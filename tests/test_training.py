@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_training.py
-# Owner: @evaluation
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Unit tests for seed, BCE loss, train_epoch, checkpoints, and train CLI smoke flow
 

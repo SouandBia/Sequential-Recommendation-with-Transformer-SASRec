@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_baselines.py
-# Owner: @baselines
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Unit tests for PopularityRecommender, GRU4Rec, padding/causal invariance, and gru4rec.yaml
 

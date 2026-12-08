@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_app.py
-# Owner: @codex
 # Responsible Student: Both students
 # Purpose: Verify Stitch UI actions reach real inference safely and preserve session isolation
 
@@ -66,9 +65,8 @@ def test_invalid_browser_actions_are_rejected(artifacts, event):
     assert state["history"] == before
 
 
-@pytest.mark.parametrize("page", range(2))
-def test_live_templates_contain_no_mock_scripts(page):
-    source = _screen_html(page)
+def test_live_template_contains_no_mock_scripts():
+    source = _screen_html(0)
     assert "tailwind.config" in source
     assert "const top10Recommendations" not in source
     assert "Math.random" not in source

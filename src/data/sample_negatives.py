@@ -1,7 +1,6 @@
 # Project: CineNext AI — Team 39
 # File: src/data/sample_negatives.py
 # Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Uniform vectorized negative item sampling excluding padding and forbidden items
 

@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/evaluation/evaluate_model.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Fair full-catalog evaluation orchestrator across Popularity and neural models
 

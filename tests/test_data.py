@@ -1,6 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: tests/test_data.py
-# Owner: @data
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Unit tests for all src/data modules and preprocessing edge cases
 

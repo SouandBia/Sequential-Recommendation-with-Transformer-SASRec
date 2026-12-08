@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/training/save_checkpoint.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Save standardized CPU-portable neural model checkpoints (.pt)
 

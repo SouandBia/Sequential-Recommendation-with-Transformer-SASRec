@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/training/compute_bce_loss.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Hoàng Ngọc So
 # Purpose: Masked sampled BCEWithLogitsLoss with zero-valid-token guard
 

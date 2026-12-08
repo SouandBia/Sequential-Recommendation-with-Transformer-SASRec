@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: scripts/evaluate.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: CLI evaluation orchestrator for saved baseline and neural checkpoints
 

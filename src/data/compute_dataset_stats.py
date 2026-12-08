@@ -1,7 +1,6 @@
 # Project: CineNext AI — Team 39
 # File: src/data/compute_dataset_stats.py
 # Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Compute dataset, split, coverage, and training popularity statistics
 

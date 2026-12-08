@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/evaluation/plot_results.py
-# Owner: @evaluation
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Generate 300-DPI academic comparison, training, sweep, and error-analysis figures
 

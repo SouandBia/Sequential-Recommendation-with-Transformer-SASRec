@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: scripts/download_data.py
-# Owner: @data
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Download and extract the official MovieLens 1M dataset locally
 

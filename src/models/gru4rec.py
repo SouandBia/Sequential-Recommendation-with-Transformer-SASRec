@@ -1,7 +1,5 @@
 # Project: CineNext AI — Team 39
 # File: src/models/gru4rec.py
-# Owner: @baselines
-# AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
 # Purpose: Padding-invariant GRU4Rec sequential PyTorch baseline model
 
