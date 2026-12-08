@@ -214,6 +214,15 @@ def _run_neural_training(args: argparse.Namespace) -> None:
 
     seed = int(args.seed if args.seed is not None else config.get("seed", 42))
     max_epochs = int(args.max_epochs if args.max_epochs is not None else config.get("max_epochs", 100))
+    if args.max_seq_len is not None:
+        config["max_seq_len"] = int(args.max_seq_len)
+    if args.embedding_dim is not None:
+        config["embedding_dim"] = int(args.embedding_dim)
+    if args.hidden_dim is not None:
+        config["hidden_dim"] = int(args.hidden_dim)
+    if args.dropout is not None:
+        config["dropout"] = float(args.dropout)
+
     patience = int(config.get("patience", 10))
     max_seq_len = int(config.get("max_seq_len", 100))
     batch_size = int(config.get("batch_size", 128))
@@ -407,6 +416,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config", type=Path, default=None, help="Path to YAML config.")
     parser.add_argument("--seed", type=int, default=None, help="Random seed override.")
     parser.add_argument("--max-epochs", type=int, default=None, help="Max epochs override.")
+    parser.add_argument("--max-seq-len", type=int, default=None, help="Max sequence length override.")
+    parser.add_argument("--embedding-dim", type=int, default=None, help="Embedding dimension override.")
+    parser.add_argument("--hidden-dim", type=int, default=None, help="Hidden dimension override.")
+    parser.add_argument("--dropout", type=float, default=None, help="Dropout rate override.")
     parser.add_argument(
         "--one-batch",
         action="store_true",

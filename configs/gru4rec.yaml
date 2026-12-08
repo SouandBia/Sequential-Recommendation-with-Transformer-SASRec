@@ -3,12 +3,12 @@
 # Owner: @baselines
 # AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Quách Tú Mỹ
-# Purpose: Initial GRU4Rec model and training hyperparameters
+# Purpose: Tuned GRU4Rec model and training hyperparameters (Phase 5 OFAT sweep)
 
 model_name: gru4rec
-max_seq_len: 100
-embedding_dim: 64
-hidden_dim: 64
+max_seq_len: 200
+embedding_dim: 128
+hidden_dim: 128
 num_layers: 1
 dropout: 0.2
 batch_size: 128

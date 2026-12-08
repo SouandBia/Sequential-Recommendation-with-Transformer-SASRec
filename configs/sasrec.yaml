@@ -3,12 +3,12 @@
 # Owner: @sasrec
 # AI Model: Gemini 4 Hydrogen (XHigh)
 # Responsible Student: Hoàng Ngọc So
-# Purpose: Initial SASRec model and training hyperparameters
+# Purpose: Tuned SASRec model and training hyperparameters (Phase 5 validation sweep)
 
 model_name: sasrec
-max_seq_len: 100
-embedding_dim: 64
-hidden_dim: 64
+max_seq_len: 200
+embedding_dim: 128
+hidden_dim: 128
 num_heads: 2
 num_layers: 2
 dropout: 0.2

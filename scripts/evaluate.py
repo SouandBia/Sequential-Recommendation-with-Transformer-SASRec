@@ -156,7 +156,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--output",
         type=Path,
-        default=REPO_ROOT / "experiments" / "phase3_val_comparison.json",
+        default=REPO_ROOT / "experiments" / "model_comparison.json",
         help="Output JSON path for comparison results.",
     )
     return parser
