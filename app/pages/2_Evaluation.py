@@ -94,7 +94,6 @@ def main() -> None:
     summary = comparison["summary"]
     sas = summary["sasrec"]
     gru = summary["gru4rec"]
-    pop = summary["popularity"]
 
     hr_gain_pct = ((sas["test_hr10_mean"] - gru["test_hr10_mean"]) / gru["test_hr10_mean"]) * 100.0
     ndcg_gain_pct = (

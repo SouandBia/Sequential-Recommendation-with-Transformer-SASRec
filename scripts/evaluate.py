@@ -132,13 +132,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--gru4rec-checkpoint",
         type=Path,
-        default=REPO_ROOT / "checkpoints" / "gru4rec_seed42.pt",
+        default=REPO_ROOT / "checkpoints" / "gru4rec_best.pt",
         help="Path to GRU4Rec checkpoint (.pt).",
     )
     parser.add_argument(
         "--sasrec-checkpoint",
         type=Path,
-        default=REPO_ROOT / "checkpoints" / "sasrec_seed42.pt",
+        default=REPO_ROOT / "checkpoints" / "sasrec_best.pt",
         help="Path to SASRec checkpoint (.pt).",
     )
     parser.add_argument(

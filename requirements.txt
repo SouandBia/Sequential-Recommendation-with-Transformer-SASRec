@@ -11,7 +11,6 @@
 #   pull a CPU-only wheel from PyPI:
 #     py -3.12 -m pip install torch --index-url https://download.pytorch.org/whl/cu121
 #     py -3.12 -m pip install -r requirements.txt
-# - `python-pptx` is scheduled for Phase 8 slide generation and is not yet installed in Phase 1.
 
 torch>=2.5.0
 numpy>=1.26.0
@@ -20,5 +19,3 @@ PyYAML>=6.0
 pytest>=8.0.0
 streamlit>=1.35.0
 matplotlib>=3.8.0
-python-docx>=1.1.0
-python-pptx>=1.0.0
